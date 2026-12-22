@@ -4,104 +4,96 @@
 [![Build Status](https://app.travis-ci.com/vbotka/ansible-freebsd-dhcp.svg?branch=master)](https://app.travis-ci.com/vbotka/ansible-freebsd-dhcp)
 [![GitHub tag](https://img.shields.io/github/v/tag/vbotka/ansible-freebsd-dhcp)](https://github.com/vbotka/ansible-freebsd-dhcp/tags)
 
-This role is included in the collection [vbotka.freebsd](https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/) as [vbotka.freebsd.dhcp](https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/role/dhcp/)
+This role is included in the collection [vbotka.freebsd](https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/) as [vbotka.freebsd.dhcp](https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/role/dhcp/).
 
-[Ansible role.](https://galaxy.ansible.com/vbotka/freebsd_dhcp/) Install and configure DHCP in FreeBSD.
-
+[Ansible role](https://galaxy.ansible.com/vbotka/freebsd_dhcp/) to install and configure DHCP on FreeBSD.
 
 ## Requirements
 
 ### Collections
 
-* community.general
-
+- `community.general`
 
 ## Role Variables
 
-Review the defaults and examples in vars.
-
+Review `defaults` and examples in `vars`.
 
 ## Workflow
 
-1) Change shell on the remote host to /bin/sh if necessary:
+1. Change the shell on the remote host to `/bin/sh`, if necessary:
 
-```bash
-shell> ansible dhcp.example.com -e 'ansible_shell_type=csh ansible_shell_executable=/bin/csh' -a 'sudo pw usermod freebsd -s /bin/sh'
-```
+   ```bash
+   ansible dhcp.example.com -e 'ansible_shell_type=csh ansible_shell_executable=/bin/csh' -a 'sudo pw usermod freebsd -s /bin/sh'
+   ```
 
-2) Install the role:
+2. Install the role:
 
-```bash
-shell> ansible-galaxy role install vbotka.freebsd_dhcp
-```
+   ```bash
+   ansible-galaxy role install vbotka.freebsd_dhcp
+   ```
 
-3) Fit the variables.
+3. Adjust the variables to fit your needs.
 
-4) Create the playbook:
+4. Create the playbook `freebsd-dhcp.yml`:
 
-```yaml
-shell> cat freebsd-dhcp.yml
-- hosts: dhcp.example.com
-  roles:
-    - role: vbotka.freebsd_dhcp
-```
+   ```yaml
+   - hosts: dhcp.example.com
+     roles:
+       - role: vbotka.freebsd_dhcp
+   ```
 
-5) Run the playbook:
+5. Run the playbook:
 
-Test the syntax
+   Test the syntax:
 
-```bash
-shell> ansible-playbook --syntax-check  freebsd-dhcp.yml
-```
+   ```bash
+   ansible-playbook --syntax-check freebsd-dhcp.yml
+   ```
 
-Install packages:
+   Install packages:
 
-```bash
-shell> ansible-playbook -t bsd_dhcpd_packages -e bsd_dhcpd_install=true freebsd-dhcp.yml
-```
+   ```bash
+   ansible-playbook -t bsd_dhcpd_packages -e bsd_dhcpd_install=true freebsd-dhcp.yml
+   ```
 
-Look at the variables:
+   Inspect the variables:
 
-```bash
-shell> ansible-playbook -t bsd_dhcpd_debug -e bsd_dhcpd_debug=true freebsd-dhcp.yml
-```
+   ```bash
+   ansible-playbook -t bsd_dhcpd_debug -e bsd_dhcpd_debug=true freebsd-dhcp.yml
+   ```
 
-Dry run and see what will be configured:
+   Perform a dry run to see what will be configured:
 
-```bash
-shell> ansible-playbook --check --diff freebsd-dhcp.yml
-```
+   ```bash
+   ansible-playbook --check --diff freebsd-dhcp.yml
+   ```
 
-If this is what you want, run the play:
+   If the changes look right, run the playbook:
 
-```bash
-shell> ansible-playbook freebsd-dhcp.yml
-```
-
+   ```bash
+   ansible-playbook freebsd-dhcp.yml
+   ```
 
 ## Firewall
 
-If you use the PF firewall, add the following rules to /etc/pf.conf
+If you use the PF firewall, add the following rules to `/etc/pf.conf`:
 
 ```
 dhcp_ports="{ bootps, bootpc }"
 pass quick on $if proto { tcp, udp } to $if port $dhcp_ports
 ```
 
-
 ## References
 
-- [FreeBSD handbook: Dynamic Host Configuration Protocol (DHCP)](https://www.freebsd.org/doc/handbook/network-dhcp.html)
+- [FreeBSD Handbook: Dynamic Host Configuration Protocol (DHCP)](https://www.freebsd.org/doc/handbook/network-dhcp.html)
 - [Highly Available DHCP Server on FreeBSD](https://medium.com/@vermaden/highly-available-dhcp-server-on-freebsd-2bf81a5e4e77)
 - [man dhcpd(8)](https://www.freebsd.org/cgi/man.cgi?query=dhcpd)
 - [man dhcpd.conf(5)](https://www.freebsd.org/cgi/man.cgi?query=dhcpd.conf)
-- [FreeBSD Forum: pf.conf rules for dhcp](https://forums.freebsd.org/threads/pf-conf-rules-for-dhcp.15213/)
-
+- [FreeBSD Forum: pf.conf rules for DHCP](https://forums.freebsd.org/threads/pf-conf-rules-for-dhcp.15213/)
 
 ## License
 
-[![license](https://img.shields.io/badge/license-BSD-red.svg)](https://www.freebsd.org/doc/en/articles/bsdl-gpl/article.html)
-
+[![license](https://img.shields.io/badge/license-BSD-red.svg)](https://docs.freebsd.org/en/articles/bsdl-gpl/)
 
 ## Author Information
 
